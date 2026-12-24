@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#07131f">
 <meta name="description" content="Echo-32：一块能听懂你、回应你，还会唱歌的桌面语音伴侣。STM32F103RCT6 × ESP8266 期末项目展示。">
 <title>Echo-32 · 会倾听的开发板</title>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-motion');</script>
 <style>
 :root{--ink:#07131f;--panel:#0d1e2e;--line:rgba(154,208,220,.16);--paper:#f2f0e9;--muted:#91a8b7;--mint:#63e6c5;--amber:#ffbd6b;--coral:#ff7d6b;--radius:24px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--paper);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;overflow-x:hidden}
@@ -23,11 +24,30 @@ section{padding:0 0 104px}.sechead{display:flex;align-items:end;justify-content:
 footer{border-top:1px solid var(--line);padding:34px 0 42px}.foot{display:flex;justify-content:space-between;gap:24px;align-items:center;color:var(--muted);font-size:12px}.foot strong{color:var(--paper)}.totop{text-decoration:none;color:var(--mint)}
 .video-shell{display:grid;grid-template-columns:1.55fr .85fr;gap:22px;align-items:stretch}.video-frame{position:relative;border-radius:26px;overflow:hidden;border:1px solid rgba(146,230,212,.22);background:#02080d;box-shadow:0 30px 70px rgba(0,0,0,.42)}.video-frame:before{content:"";position:absolute;inset:0;border-radius:26px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);pointer-events:none;z-index:1}.video-frame video{display:block;width:100%;aspect-ratio:16/9;background:#02080d}.video-side{display:flex;flex-direction:column;gap:14px}.video-card{border:1px solid var(--line);border-radius:20px;padding:23px;background:linear-gradient(150deg,rgba(17,42,56,.8),rgba(8,25,38,.76));flex:1}.video-card .eyebrow{font:11px ui-monospace,Consolas,monospace;color:var(--mint);letter-spacing:.14em}.video-card h3{font-size:18px;margin:9px 0 7px}.video-card p{font-size:13px;color:var(--muted);margin:0}.video-card ul{list-style:none;padding:0;margin:14px 0 0;color:#b7ced5;font-size:13px}.video-card li{padding:6px 0 6px 18px;position:relative}.video-card li:before{content:"";position:absolute;left:0;top:14px;width:6px;height:6px;border-radius:50%;background:var(--amber)}
 .source-wrap{display:grid;grid-template-columns:.72fr 1.28fr;gap:34px;align-items:center}.source-info .eyebrow{font:11px ui-monospace,Consolas,monospace;color:var(--mint);letter-spacing:.12em}.source-info h2{font-size:clamp(30px,4vw,46px);line-height:1.16;letter-spacing:-.035em;margin:12px 0 15px}.source-info p{font-size:14px;color:var(--muted)}.source-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.source-meta{display:flex;gap:18px;margin-top:25px;flex-wrap:wrap}.source-meta div{font-size:11px;color:#6e8c9d}.source-meta b{display:block;font-size:17px;color:var(--paper);font-weight:600;margin-bottom:2px}.code-window{border:1px solid #1a3d4d;border-radius:22px;background:#05111b;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.34)}.code-head{display:flex;align-items:center;justify-content:space-between;padding:14px 17px;border-bottom:1px solid #153344;background:#081924}.traffic{display:flex;gap:6px}.traffic i{width:9px;height:9px;border-radius:50%;background:#ff6b6b}.traffic i:nth-child(2){background:#ffbd6b}.traffic i:nth-child(3){background:#63e6c5}.tabs{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.tab{font:11px ui-monospace,Consolas,monospace;color:#7596a6;background:transparent;border:1px solid transparent;border-radius:8px;padding:6px 10px;cursor:pointer}.tab.active,.tab:hover{color:var(--mint);border-color:rgba(99,230,197,.22);background:rgba(99,230,197,.06)}.code-window pre{margin:0;padding:23px 25px;max-height:390px;overflow:auto;font:12.5px/1.85 ui-monospace,"Cascadia Code",Consolas,monospace;color:#b9d3d8;tab-size:2}.code-window code{white-space:pre}.code-pane{display:none}.code-pane.active{display:block}.t-cmt{color:#587987}.t-key{color:#ff9c85}.t-str{color:#b6e69c}.t-num{color:#ffc57d}.t-fn{color:#6edbcf}.source-foot{padding:12px 19px;border-top:1px solid #153344;display:flex;justify-content:space-between;gap:12px;font-size:11px;color:#5f8192}.source-foot a{color:var(--mint);text-decoration:none}
+#scroll-progress{position:fixed;left:0;top:0;height:2px;width:0;z-index:100;background:linear-gradient(90deg,var(--mint),var(--amber));box-shadow:0 0 12px rgba(99,230,197,.55);pointer-events:none}
+.js-motion .reveal{opacity:0;transform:translateY(34px);transition:opacity .78s cubic-bezier(.2,.7,.2,1),transform .78s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.js-motion .reveal.in-view{opacity:1;transform:translateY(0)}
+.js-motion .card.reveal{transform:translateY(42px) scale(.975)}
+.js-motion .card.reveal.in-view{transform:translateY(0) scale(1)}
+.js-motion .card.reveal.in-view:hover{transform:translateY(-5px);transition-delay:0ms}
+.js-motion .step.reveal{transform:translateY(30px) scale(.97)}
+.js-motion .step.reveal.in-view{transform:translateY(0) scale(1);transition-delay:var(--d,0ms)}
+.js-motion .step.reveal.in-view:hover{transform:translateY(-4px);transition-delay:0ms}
+.js-motion .stat.reveal{transform:translateY(18px)}
+.js-motion .stat.reveal.in-view{transform:translateY(0)}
+.js-motion .tl.reveal{transform:translateY(20px)}
+.js-motion .tl.reveal.in-view{transform:translateY(0)}
+.sechead h2{position:relative;display:inline-block;padding-bottom:8px}.sechead h2:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:linear-gradient(90deg,var(--mint),rgba(255,189,107,.7),transparent);transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.2,.7,.2,1) .18s}.sechead.in-view h2:after{transform:scaleX(1)}
+.timeline{overflow:hidden}.timeline:before{transform:scaleX(0);transform-origin:left;transition:transform 1.3s cubic-bezier(.2,.7,.2,1) .15s}.timeline.in-view:before{transform:scaleX(1)}.tl.now:before{animation:beat 2.2s ease-in-out infinite}@keyframes beat{50%{box-shadow:0 0 0 5px var(--ink),0 0 24px rgba(255,189,107,.75)}}
+.card:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 22%,rgba(255,255,255,.055) 45%,transparent 68%);transform:translateX(-120%);transition:transform .85s ease;pointer-events:none}.card:hover:after{transform:translateX(120%)}
+.try,.video-frame,.code-window{transition:transform .78s cubic-bezier(.2,.7,.2,1),opacity .78s ease;transition-delay:var(--d,0ms)}.js-motion .code-window.reveal{transform:translateX(34px)}.js-motion .code-window.reveal.in-view{transform:translateX(0)}.js-motion .video-frame.reveal{transform:translateY(30px) scale(.985)}.js-motion .video-frame.reveal.in-view{transform:translateY(0) scale(1)}
+.links a{position:relative}.links a:after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:1px;background:var(--mint);transform:scaleX(0);transition:.25s}.links a:hover:after,.links a.active:after{transform:scaleX(1)}.links a.active{color:var(--mint)}
 @media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:48px;gap:36px}.links{display:none}.flow{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.bento .card{grid-column:span 12!important}.try{grid-template-columns:1fr}.video-shell,.source-wrap{grid-template-columns:1fr}.arch{grid-template-columns:1fr}.link{padding:12px 0}.link span{padding:0 10px}.sechead{display:block}.sechead p{margin-top:14px}.arrowline{display:none}.tlrow{grid-template-columns:repeat(2,1fr)}.timeline:before{display:none}.ledger{grid-template-columns:1fr}}@media(max-width:520px){.wrap{width:min(100% - 28px,1160px)}.hero h1{font-size:42px}.device{padding:15px;border-radius:24px}.stats{margin-bottom:70px}.stat{padding:20px 12px}.stat b{font-size:24px}.flow{grid-template-columns:1fr}.command-grid{grid-template-columns:1fr}.foot{align-items:flex-start;flex-direction:column}.steps{padding-left:0}.topbadge{display:none}.code-window pre{font-size:11px;padding:18px 16px}.source-foot{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div id="scroll-progress"></div>
 <nav><div class="wrap"><a class="brand" href="#top"><span class="logo">E</span><span>ECHO<span style="color:var(--mint)">·32</span></span></a><div class="links"><a href="#video">实机演示</a><a href="#how">工作流程</a><a href="#features">能力</a><a href="#demo">交互演示</a><a href="#source">源码</a></div><span class="pill"><i class="dot"></i>期末项目 · 2026</span></div></nav>
 <main id="top"><div class="wrap">
 <header class="hero">
@@ -141,6 +161,24 @@ if(logline)addLog('reply',logline);if(ans)addLog('tts','volume=60 speed=60 · sy
 </script>
 <script>
 (()=>{const tabs=[...document.querySelectorAll('.tab')],panes=[...document.querySelectorAll('.code-pane')];tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.classList.remove('active'));panes.forEach(x=>x.classList.remove('active'));t.classList.add('active');document.querySelector(`.code-pane[data-pane="${t.dataset.tab}"]`)?.classList.add('active')}))})();
+</script>
+<script>
+(()=>{
+const html=document.documentElement,motion=html.classList.contains('js-motion');
+const navLinks=[...document.querySelectorAll('.links a')],bar=document.getElementById('scroll-progress');
+let ticking=false;
+function onScroll(){const h=html.scrollHeight-innerHeight;bar.style.width=(h>0?Math.min(100,Math.max(0,scrollY/h*100)):0)+'%';let cur='';document.querySelectorAll('main section[id]').forEach(s=>{if(s.getBoundingClientRect().top<=innerHeight*.36)cur=s.id});navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));ticking=false}
+addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(onScroll);ticking=true}},{passive:true});onScroll();
+if(motion){
+ const mark=(sel,maxStagger=90)=>{document.querySelectorAll(sel).forEach((el,i)=>{el.classList.add('reveal');const d=(i%8)*maxStagger;el.style.setProperty('--d',d+'ms')})};
+ mark('.hero>div>*',95);mark('.device');mark('.stat',95);mark('.step',105);mark('.card',85);mark('.tl',90);mark('.note',95);
+ document.querySelectorAll('.sechead,.video-frame,.video-card,.try,.source-info,.code-window,.timeline').forEach((el,i)=>{el.classList.add('reveal');el.style.setProperty('--d',(i%2)*110+'ms')});
+ const io=new IntersectionObserver(entries=>{entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in-view');io.unobserve(en.target)}})},{threshold:.1,rootMargin:'0px 0px -35px 0px'});
+ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+ // 首屏元素进入后，让 OLED 与设备卡片轻轻上浮完成入场
+ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.hero .reveal').forEach(el=>el.classList.add('in-view'))));
+}
+})();
 </script>
 </body>
 </html>
